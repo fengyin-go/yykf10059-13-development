@@ -10,6 +10,7 @@ import * as vibration from './vibration'
 import * as lubrication from './lubrication'
 import * as clean from './clean'
 import * as spare from './spare'
+import * as count from './count'
 import * as tool from './tool'
 import * as note from './note'
 import * as draft from './draft'
@@ -32,6 +33,7 @@ const DOMAINS = {
   lubrication,
   clean,
   spare,
+  count,
   tool,
   note,
   draft,

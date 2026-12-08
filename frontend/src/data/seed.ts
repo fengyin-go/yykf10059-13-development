@@ -1,4 +1,7 @@
 import type { EntryRow } from './types'
+import { countSheetRow, makeScenarioCountSheet } from './countsheet-model'
+
+const scenarioCountSheet = makeScenarioCountSheet(new Date('2026-12-08T02:14:00.000Z'))
 
 // 示例数据：首次打开时播种，之后浏览器里的改动优先，重置才会回到这份。
 export const SEED_ROWS: Record<string, EntryRow[]> = {
@@ -491,15 +494,15 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
       "id": 1,
       "status": "草稿",
       "pending": true,
-      "abnormal": false,
-      "核对时间": "2026-09-01",
-      "备件编号": "SPAR-0001",
-      "账面数量": 10,
-      "实物数量": 10,
-      "登记编号": "SPAR-0001",
+      "abnormal": true,
+      "核对时间": "2026-12-08",
+      "备件编号": "SPAR-S8",
+      "账面数量": 5,
+      "实物数量": 3,
+      "登记编号": "SPAR-S8",
       "负责人": "备件核对样例1",
-      "生效版本": "备件核对样例1",
-      "附注": "备件核对样例1"
+      "生效版本": "v1.0",
+      "附注": "齿轮箱垫片 B架S8 账面5实盘3；2件移库凭据未到前保留原实盘数"
     },
     {
       "id": 2,
@@ -529,6 +532,15 @@ export const SEED_ROWS: Record<string, EntryRow[]> = {
       "生效版本": "备件核对样例3",
       "附注": "备件核对样例3"
     }
+  ],
+  "count": [
+    // 现场示例：东架 S8 账面5实盘3、中架已盘清、西架未扫码；B架→C架出架签2件已扫、回签未到。
+    countSheetRow(scenarioCountSheet, 1, {
+      scannedLocations: ['东架', '中架'],
+      todoLocations: ['西架'],
+      inTransit: 2,
+      pendingVerify: 0,
+    }),
   ],
   "tool": [
     {

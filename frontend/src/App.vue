@@ -52,6 +52,7 @@ const navModules = [
   { label: "润滑记录", path: "/lubrication" },
   { label: "清洁记录", path: "/clean" },
   { label: "备件核对", path: "/spare" },
+  { label: "班次盘点差异单", path: "/count" },
   { label: "工具借还", path: "/tool" },
   { label: "随手笔记", path: "/note" },
   { label: "离线草稿", path: "/draft" },

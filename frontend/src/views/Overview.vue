@@ -87,7 +87,7 @@ function getModulePath(name: string): string {
     '读数抄表': '/reading', '缺陷登记': '/defect', '现场拍照': '/photo', '温度记录': '/temp',
     '振动检测': '/vibration', '润滑记录': '/lubrication', '清洁记录': '/clean', '备件核对': '/spare',
     '工具借还': '/tool', '随手笔记': '/note', '离线草稿': '/draft', '日志复核': '/review',
-    '巡检日报': '/report', '班次交接': '/handover', '告警推送': '/alert', '巡检汇总': '/bundle',
+    '巡检日报': '/report', '班次交接': '/handover', '班次盘点差异单': '/count', '告警推送': '/alert', '巡检汇总': '/bundle',
   }
   return map[name] || '/'
 }
